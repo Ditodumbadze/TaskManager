@@ -1,0 +1,112 @@
+:host {
+  display: block;
+}
+
+.task-create {
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 24px;
+  color: #1f2937;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 12%);
+}
+
+.task-create__header {
+  margin-bottom: 24px;
+}
+
+.task-create__eyebrow {
+  margin: 0 0 6px;
+  color: #6366f1;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.task-create__header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.task-form {
+  display: grid;
+  gap: 18px;
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  color: #1f2937;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  outline: 3px solid rgb(99 102 241 / 18%);
+  border-color: #6366f1;
+}
+
+.task-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button--cancel {
+  color: #374151;
+  background: #f3f4f6;
+}
+
+.button--submit {
+  color: #fff;
+  background: #4f46e5;
+}
+
+.button--submit:hover {
+  background: #4338ca;
+}
+
+@media (max-width: 420px) {
+  .task-create {
+    padding: 18px;
+  }
+
+  .task-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

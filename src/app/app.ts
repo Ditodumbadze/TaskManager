@@ -1,9 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Header } from './header/header';
+import { User } from './user/user';
+import { Tasks } from './tasks/tasks';
+import { WindowsModal } from './windows-modal/windows-modal';
 
 @Component({
-  imports: [RouterOutlet],
-  selector: 'app-root',
+  imports: [ Header, User, Tasks, WindowsModal],
+  selector: 'body[approot]',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })

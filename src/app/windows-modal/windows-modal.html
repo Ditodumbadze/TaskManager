@@ -1,0 +1,26 @@
+@if (WMS.isActive()) {
+  <button
+    class="modal-backdrop"
+    type="button"
+    aria-label="ფანჯრის დახურვა"
+    (click)="WMS.closemodal()"
+  ></button>
+
+  <section
+    class="modal-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-label="დავალების შექმნა"
+  >
+    <button
+      class="modal-close"
+      type="button"
+      aria-label="დახურვა"
+      (click)="WMS.closemodal()"
+    >
+      ×
+    </button>
+
+    <div appaddtask></div>
+  </section>
+}

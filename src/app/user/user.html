@@ -1,0 +1,16 @@
+<section class="user-dashboard" aria-label="მომხმარებლები">
+  <ul class="user-list">
+    @for (user of UserActiveStatusFilter(); track user.id) {
+    <li class="user-card">
+      <img class="user-avatar" 
+        [class.status--active]="user.status === 'აქტიური'"
+        [class.status--inactive]="user.status === 'არააქტიური'"
+        [src]="user.avatar"
+        [alt]="user.name + ' ' + user.lastName" />
+      <span class="user-name">{{ user.name }} {{ user.lastName }}</span>
+    </li>
+    } @empty {
+    <li class="user-empty">მომხმარებლები არ არის</li>
+    }
+  </ul>
+</section>

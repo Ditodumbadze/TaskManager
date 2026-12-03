@@ -1,0 +1,13 @@
+<h2>დავალებების სია</h2>
+<div class="tasksHeadOption">
+  <select name="" class="btn"
+  [value]="selectedFilter()"
+  (change)="setFilter($event)">
+    <option>ყველა</option>
+    <option>მიმდინარე</option>
+    <option>დამუშავების პროცესში</option>
+    <option>დასრულებული</option>
+  </select>
+  <button class="btn" (click)="WMS.openmodal()">დავალება +</button>
+</div>
+<div apptaskscontentview [filter]="selectedFilter()"></div>

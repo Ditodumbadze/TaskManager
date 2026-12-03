@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  max-width: auto;
+}
+
+/* .user-dashboard {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+} */
+
+.user-list {
+  /* display: grid; */
+  grid-template-rows: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin: 5px;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f9fafb;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.user-card:hover {
+  /* transform: translateY(-2px); */
+  background: #eff6ff;
+}
+
+.user-avatar {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 1px 4px #00000020;
+}
+
+.user-name {
+  overflow-wrap: anywhere;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.user-empty {
+  padding: 16px;
+  color: #6b7280;
+}
+
+.status--active {
+  border: 1px solid #1fff02;
+  box-shadow: 0px 0px 10px #1fff02;
+}
+.status--inactive {
+  border: 1px solid #0000008c;
+  box-shadow: 0px 0px 10px #000000;
+}

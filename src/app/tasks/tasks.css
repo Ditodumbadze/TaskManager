@@ -1,0 +1,16 @@
+:host{
+width: 100%;
+} 
+.tasksHeadOption {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.tasksHeadOption .btn {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}

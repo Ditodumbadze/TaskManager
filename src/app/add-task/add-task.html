@@ -1,0 +1,53 @@
+<section class="task-create">
+  <header class="task-create__header">
+    <h2 class="task-create__title">
+      {{ editingTask() ? 'დავალების რედაქტირება' : 'ახალი დავალება' }}
+    </h2>
+  </header>
+
+  <form class="task-form">
+    <div class="form-field">
+      <label for="title">დასახელება</label>
+      <input
+        type="text"
+        id="title"
+        #title
+        [value]="editingTask()?.title ?? ''"
+        placeholder="მაგ: პროექტის დაგეგმვა"
+      />
+    </div>
+
+    <div class="form-field">
+      <label for="description">აღწერა</label>
+      <textarea
+        id="description"
+        #textarea
+        rows="4"
+        [value]="editingTask()?.description ?? ''"
+        placeholder="დაწერე დავალების დეტალები"
+      ></textarea>
+    </div>
+
+    <div class="form-field">
+      <label for="priority">პრიორიტეტი</label>
+      <select id="priority" #priority [value]="editingTask()?.priority ?? 'დაბალი'">
+        <option value="დაბალი">დაბალი</option>
+        <option value="საშუალო">საშუალო</option>
+        <option value="მაღალი">მაღალი</option>
+      </select>
+    </div>
+
+    <div class="task-form__actions">
+      <button class="button button--cancel" type="button" (click)="onCancel()">
+        გაუქმება
+      </button>
+      <button
+        class="button button--submit"
+        type="button"
+        (click)="onSubmit(title.value, textarea.value, priority.value)"
+      >
+        დასრულება
+      </button>
+    </div>
+  </form>
+</section>

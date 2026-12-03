@@ -1,0 +1,37 @@
+<section class="task-list">
+@for (task of visibleTasks(); track task.id) {
+    <article class="task-card">
+      <header class="task-card__header">
+        <h3>{{ task.title }}</h3>
+        <span class="priority"
+        [class.priority--low]="task.priority === 'დაბალი'"
+        [class.priority--medium]="task.priority === 'საშუალო'"
+        [class.priority--high]="task.priority === 'მაღალი'"
+        >
+          {{ task.priority }}
+        </span>
+      </header>
+
+      <p class="task-card__description">{{ task.description }}</p>
+      <div class="task-card__actions">
+        <button
+          class="button--edit"
+          (click)="onEdit(task)"
+        >
+          რედაქტირება
+        </button>
+        <button
+          class="button--complete"
+          [class.button--complete--active]="task.complete === true"
+          (click)="onComplete(task.id)"
+        >
+          {{ task.complete ? 'დასრულებულია' : 'დასრულება' }}
+        </button>
+        <button class="button--delete" (click)="onDelete(task.id)">წაშლა</button>
+        </div>
+    </article>
+}@empty {
+    <p class="task-list__empty">დავალებები არ არის</p>
+}
+
+</section>
