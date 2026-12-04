@@ -1,16 +1,127 @@
 <section class="user-dashboard" aria-label="მომხმარებლები">
+  <header class="user-dashboard__header">
+    <div class="user-dashboard__title-row">
+      <div class="user-dashboard__title-group">
+        <h2>მომხმარებლები</h2>
+        <span class="user-count-badge" title="აქტიური / სულ">
+          {{ activeCount() }}/{{ userdata().length }}
+        </span>
+      </div>
+    </div>
+
+
+
+    <input
+      type="search"
+      class="user-search"
+      placeholder="ძებნა სახელით, როლით ან ელფოსტით..."
+      [value]="searchQuery()"
+      (input)="onSearch($event)"
+      aria-label="მომხმარებლების ძებნა"
+    />
+
+    <div class="user-filters" role="group" aria-label="სტატუსის ფილტრი">
+      @for (option of statusOptions; track option) {
+        <button
+          type="button"
+          class="user-filter-chip"
+          [class.user-filter-chip--active]="statusFilter() === option"
+          (click)="setStatusFilter(option)"
+        >
+          {{ option }}
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (selectedUser(); as activeUser) {
+    <div class="selected-user-banner">
+      <div class="selected-user-banner__top">
+        <span>არჩეული: <strong>{{ activeUser.name }} {{ activeUser.lastName }}</strong></span>
+        <button type="button" class="selected-user-banner__clear" (click)="onSelectUser(null)">
+          ყველა
+        </button>
+      </div>
+      <dl class="selected-user-details">
+        <div>
+          <dt>ელფოსტა</dt>
+          <dd>{{ activeUser.email }}</dd>
+        </div>
+        <div>
+          <dt>ტელეფონი</dt>
+          <dd>{{ activeUser.mobile }}</dd>
+        </div>
+        <div>
+          <dt>მისამართი</dt>
+          <dd>{{ activeUser.address }}</dd>
+        </div>
+      </dl>
+    </div>
+  }
+
   <ul class="user-list">
-    @for (user of UserActiveStatusFilter(); track user.id) {
-    <li class="user-card">
-      <img class="user-avatar" 
-        [class.status--active]="user.status === 'აქტიური'"
-        [class.status--inactive]="user.status === 'არააქტიური'"
-        [src]="user.avatar"
-        [alt]="user.name + ' ' + user.lastName" />
-      <span class="user-name">{{ user.name }} {{ user.lastName }}</span>
-    </li>
+    @for (user of filteredUsers(); track user.id) {
+      <li
+        class="user-card"
+        [class.user-card--selected]="selectedUserId() === user.id"
+        [class.user-card--inactive]="user.status === 'არააქტიური'"
+      >
+        <button
+          type="button"
+          class="user-card__select"
+          [attr.aria-pressed]="selectedUserId() === user.id"
+          (click)="onSelectUser(user.id)"
+        >
+          <img
+            class="user-avatar"
+            [class.status--active]="user.status === 'აქტიური'"
+            [class.status--inactive]="user.status === 'არააქტიური'"
+            [src]="user.avatar"
+            [alt]="user.name + ' ' + user.lastName"
+          />
+          <div class="user-info">
+            <span class="user-name">{{ user.name }} {{ user.lastName }}</span>
+            <div class="user-meta">
+              <span
+                class="user-role"
+                [class.user-role--admin]="user.role === 'ადმინისტრატორი'"
+                [class.user-role--editor]="user.role === 'რედაქტორი'"
+                [class.user-role--intern]="user.role === 'სტაჟიორი'"
+              >
+                {{ user.role }}
+              </span>
+              @if (getTaskCount(user.id) > 0) {
+                <span class="user-tasks-count" title="მიმდინარე / სულ დავალება">
+                  {{ getPendingTaskCount(user.id) }}/{{ getTaskCount(user.id) }} დავალება
+                </span>
+              }
+            </div>
+          </div>
+        </button>
+
+        <div class="user-card__actions">
+          <button
+            type="button"
+            class="user-status-btn"
+            [class.user-status-btn--active]="user.status === 'აქტიური'"
+            (click)="onToggleStatus(user.id)"
+            [title]="user.status === 'აქტიური' ? 'გახადე არააქტიური' : 'გახადე აქტიური'"
+          >
+            {{ user.status }}
+          </button>
+          <button
+            type="button"
+            class="user-delete-btn"
+            (click)="onDeleteUser(user.id)"
+            aria-label="მომხმარებლის წაშლა"
+            title="წაშლა"
+          >
+            ×
+          </button>
+        </div>
+      </li>
     } @empty {
-    <li class="user-empty">მომხმარებლები არ არის</li>
+      <li class="user-empty">მომხმარებლები ვერ მოიძებნა</li>
     }
   </ul>
 </section>

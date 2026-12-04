@@ -13,6 +13,12 @@
       </header>
 
       <p class="task-card__description">{{ task.description }}</p>
+      @if (getAssignedUser(task.userId); as assignee) {
+        <div class="task-card__assignee">
+          <img [src]="assignee.avatar" [alt]="assignee.name + ' ' + assignee.lastName" />
+          <span>{{ assignee.name }} {{ assignee.lastName }}</span>
+        </div>
+      }
       <div class="task-card__actions">
         <button
           class="button--edit"

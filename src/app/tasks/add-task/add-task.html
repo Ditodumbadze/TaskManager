@@ -37,6 +37,18 @@
       </select>
     </div>
 
+    <div class="form-field">
+      <label for="assignee">შემსრულებელი</label>
+      <select id="assignee" #assignee [value]="defaultUserId()">
+        <option value="" [selected]="defaultUserId() === ''">არავინ</option>
+        @for (user of users(); track user.id) {
+          <option [value]="user.id" [selected]="defaultUserId() === user.id">
+            {{ user.name }} {{ user.lastName }} ({{ user.role }})
+          </option>
+        }
+      </select>
+    </div>
+
     <div class="task-form__actions">
       <button class="button button--cancel" type="button" (click)="onCancel()">
         გაუქმება
@@ -44,7 +56,7 @@
       <button
         class="button button--submit"
         type="button"
-        (click)="onSubmit(title.value, textarea.value, priority.value)"
+        (click)="onSubmit(title.value, textarea.value, priority.value, assignee.value)"
       >
         დასრულება
       </button>

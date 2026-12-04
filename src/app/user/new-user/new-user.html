@@ -1,0 +1,28 @@
+<form class="user-add-form" (click)="onCreateUser(
+      nameInput.value,
+      lastNameInput.value,
+      emailInput.value,
+      pass.value,
+      repass.value,
+      mobileInput.value,
+      addressInput.value)">
+  @if (formError()) {
+  <p class="user-add-form__error">{{ formError() }}</p>
+  }
+  <div class="user-add-form__grid">
+    <input #nameInput type="text" placeholder="სახელი" />
+    <input #lastNameInput type="text" placeholder="გვარი" />
+  </div>
+  <input #emailInput type="email" placeholder="ელფოსტა" />
+  <div class="user-add-form__grid">
+    <input #pass type="password" placeholder="პაროლი" />
+    <input #repass type="password" placeholder="გაიმეორე პაროლი" />
+  </div>
+  <div class="user-add-form__grid">
+    <input #mobileInput type="tel" placeholder="ტელეფონი" />
+    <input #addressInput type="text" placeholder="მისამართი" />
+  </div>
+
+
+  <button type="button" class="user-add-form__submit">რეგისტრაცია</button>
+</form>

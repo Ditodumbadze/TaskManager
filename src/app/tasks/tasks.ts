@@ -1,7 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { WindowsModalService } from '../service/windowsModalService';
-import { TasksContentView } from '../tasks-content-view/tasks-content-view';
+import { TasksContentView } from './tasks-content-view/tasks-content-view'; 
 import { TaskFilter } from '../models/add-task-model';
+import { Users } from '../service/userService';
 
 @Component({
   selector: 'div[apptasks]',
@@ -10,7 +11,8 @@ import { TaskFilter } from '../models/add-task-model';
   imports: [TasksContentView],
 })
 export class Tasks {
-    private WMS = inject(WindowsModalService)
+    protected readonly WMS = inject(WindowsModalService);
+    protected readonly usersService = inject(Users);
 
     selectedFilter = signal<TaskFilter>('ყველა');
 

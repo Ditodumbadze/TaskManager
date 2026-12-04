@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  padding: 20px;
+}
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 0;
+  background-color: #00000000;
+  margin: 5px;
+  padding: 10px;
+}
+.register-btn{
+  border: 0;
+  background-color: #00000000;
+  margin: 5px;
+  padding: 10px;
+  color: green;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.login-form button {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: #fff;
+  cursor: pointer;
+}

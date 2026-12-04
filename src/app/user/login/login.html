@@ -1,0 +1,14 @@
+@if (!isRegisterOpen()) {
+  <h2>შესვლა</h2>
+  <form class="login-form">
+    <label for="username">მომხმარებლის სახელი</label>
+    <input id="username" type="text" placeholder="მომხმარებლის სახელი" />
+    <label for="password">პაროლი</label>
+    <input id="password" type="password" placeholder="პაროლი" />
+    <button type="submit">შესვლა</button>
+  </form>
+  <button class="register-btn" type="button" (click)="isRegisterOpen.set(true)">რეგისტრაცია</button>
+} @else {
+  <button class="login-form" type="button" (click)="isRegisterOpen.set(false)">← უკან დაბრუნება</button>
+  <div appnewuser></div>
+}

@@ -1,11 +1,18 @@
-<h2>დავალებების სია</h2>
+<h2>
+  დავალებების სია
+  @if (usersService.selectedUser(); as user) {
+    <span> — {{ user.name }} {{ user.lastName }}</span>
+  }
+</h2>
 <div class="tasksHeadOption">
+  @if (usersService.selectedUserId() !== null) {
+    <button type="button" class="btn" (click)="usersService.selectUser(null)">ყველა მომხმარებელი</button>
+  }
   <select name="" class="btn"
   [value]="selectedFilter()"
   (change)="setFilter($event)">
     <option>ყველა</option>
     <option>მიმდინარე</option>
-    <option>დამუშავების პროცესში</option>
     <option>დასრულებული</option>
   </select>
   <button class="btn" (click)="WMS.openmodal()">დავალება +</button>

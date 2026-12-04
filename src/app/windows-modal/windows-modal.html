@@ -1,4 +1,4 @@
-@if (WMS.isActive()) {
+@if (WMS.isActive() === true) {
   <button
     class="modal-backdrop"
     type="button"
@@ -21,6 +21,10 @@
       ×
     </button>
 
-    <div appaddtask></div>
+    @if (WMS.view() === 'task') {
+      <div appaddtask></div>
+    } @else if (WMS.view() === 'login') {
+      <div applogin></div>
+    }
   </section>
 }

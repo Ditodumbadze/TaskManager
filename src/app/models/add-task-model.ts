@@ -10,5 +10,6 @@ export interface Task {
   description: string,
   complete: boolean,
   priority: userPriority,
+  userId?: number | null,
 }
 
